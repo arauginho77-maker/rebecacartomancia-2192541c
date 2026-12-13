@@ -3,8 +3,11 @@ import { describe, expect, it } from "vitest";
 import {
   ANNUAL_READING,
   CONSULTATIONS,
+  GENERAL_WHATSAPP_URL,
+  PHONE_WHATSAPP_URL,
   PROMOTION_ENABLED,
   QUESTION_PACKS,
+  WHATSAPP_NUMBER,
   getOfferPrice,
   offerWhatsappUrl,
 } from "@/lib/offerings";
@@ -51,5 +54,24 @@ describe("Preços e promoção de Natal", () => {
     expect(url.searchParams.get("text")).toBe(
       "Olá, Rebeca! Vim pelo site e quero a consulta Amor e Relacionamentos por R$ 17,50.",
     );
+  });
+
+  it("leva cada botão de WhatsApp ao número da Rebeca com a mensagem "Vim pelo site"", () => {
+    const urls = [
+      GENERAL_WHATSAPP_URL,
+      PHONE_WHATSAPP_URL,
+      ...CONSULTATIONS.map((offer) => offerWhatsappUrl(offer)),
+      ...QUESTION_PACKS.map((offer) => offerWhatsappUrl(offer)),
+      offerWhatsappUrl(ANNUAL_READING),
+    ];
+
+    expect(urls).toHaveLength(12);
+
+    urls.forEach((url) => {
+      const parsed = new URL(url);
+      expect(parsed.hostname).toBe("wa.me");
+      expect(parsed.pathname).toBe(`/${WHATSAPP_NUMBER}`);
+      expect(parsed.searchParams.get("text")).toContain("Vim pelo site");
+    });
   });
 });

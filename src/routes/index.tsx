@@ -365,6 +365,9 @@ function Index() {
               </div>
               <div className="hidden h-12 w-px bg-gold/40 sm:block" />
               <p className="font-display text-4xl font-bold text-gold-light sm:text-5xl">50% <span className="text-2xl">OFF</span></p>
+              <a href={GENERAL_WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-gold inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-xs font-bold uppercase tracking-wider">
+                <WhatsAppIcon className="h-4 w-4" /> Aproveitar agora
+              </a>
             </div>
           </section>
         ) : null}
@@ -515,6 +518,12 @@ function Index() {
                 </div>
               ))}
             </div>
+
+            <div className="mt-12 text-center">
+              <a href={GENERAL_WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-gold inline-flex min-h-14 items-center justify-center gap-3 rounded-full px-7 text-sm font-bold">
+                <WhatsAppIcon className="h-5 w-5" /> Chamar no WhatsApp
+              </a>
+            </div>
           </div>
         </section>
 
@@ -531,6 +540,13 @@ function Index() {
               </details>
             ))}
           </div>
+
+          <div className="mt-10 text-center">
+            <p className="text-sm text-muted-foreground">Ficou com outra dúvida?</p>
+            <a href={GENERAL_WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-outline-gold mt-4 inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-xs font-bold uppercase tracking-wider">
+              <WhatsAppIcon className="h-4 w-4" /> Falar com Rebeca no WhatsApp
+            </a>
+          </div>
         </section>
 
         <section className="relative overflow-hidden border-t border-gold/20 bg-wine/50">
@@ -542,7 +558,9 @@ function Index() {
             <a href={GENERAL_WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-gold mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-full px-8 text-sm font-bold">
               <WhatsAppIcon className="h-5 w-5" /> Chamar Rebeca no WhatsApp
             </a>
-            <p className="mt-4 text-xs text-muted-foreground">{DISPLAY_PHONE}</p>
+            <p className="mt-4 text-xs text-muted-foreground">
+              <a href={GENERAL_WHATSAPP_URL} target="_blank" rel="noreferrer" className="underline-offset-4 transition-colors hover:text-gold-light hover:underline">{DISPLAY_PHONE}</a>
+            </p>
           </div>
         </section>
       </main>
@@ -550,6 +568,12 @@ function Index() {
       <footer className="relative z-10 border-t border-gold/15 bg-night px-5 py-9 text-center">
         <a href="#inicio" className="font-script text-4xl text-gold-light">Rebeca Cartomante</a>
         <p className="mt-2 text-[0.62rem] uppercase tracking-[0.25em] text-muted-foreground">Tarô · Baralho Cigano</p>
+        <a href={GENERAL_WHATSAPP_URL} target="_blank" rel="noreferrer" className="btn-gold mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-xs font-bold uppercase tracking-wider">
+          <WhatsAppIcon className="h-4 w-4" /> Chamar no WhatsApp
+        </a>
+        <p className="mt-4 text-xs text-muted-foreground">
+          <a href={GENERAL_WHATSAPP_URL} target="_blank" rel="noreferrer" className="underline-offset-4 transition-colors hover:text-gold-light hover:underline">{DISPLAY_PHONE}</a>
+        </p>
         <p className="mx-auto mt-6 max-w-2xl text-xs leading-6 text-muted-foreground">As leituras têm caráter interpretativo e não substituem orientação médica, psicológica, jurídica ou financeira.</p>
         <p className="mt-5 text-xs text-muted-foreground">© {new Date().getFullYear()} Rebeca Cartomante</p>
       </footer>
