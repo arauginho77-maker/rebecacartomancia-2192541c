@@ -10,9 +10,9 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --font-display: "Cinzel", "Playfair Display", serif;
-  --font-serif: "Playfair Display", serif;
-  --font-sans: "Montserrat", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Allura", cursive;
+  --font-sans: "Manrope", system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -33,52 +33,61 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
-  --color-violet: var(--violet);
+  --color-gold-light: var(--gold-light);
+  --color-wine: var(--wine);
+  --color-wine-light: var(--wine-light);
+  --color-crimson: var(--crimson);
   --color-night: var(--night);
+  --color-royal: var(--royal);
   --color-whatsapp: var(--whatsapp);
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.16 0.04 300);
-  --night: oklch(0.12 0.03 295);
-  --foreground: oklch(0.96 0.005 300);
-  --card: oklch(0.2 0.05 300);
-  --card-foreground: oklch(0.96 0.005 300);
-  --popover: oklch(0.2 0.05 300);
-  --popover-foreground: oklch(0.96 0.005 300);
-  --primary: oklch(0.78 0.13 85);
-  --primary-foreground: oklch(0.16 0.04 300);
-  --secondary: oklch(0.25 0.06 300);
-  --secondary-foreground: oklch(0.96 0.005 300);
-  --muted: oklch(0.24 0.05 300);
-  --muted-foreground: oklch(0.85 0.01 300);
-  --accent: oklch(0.55 0.15 300);
-  --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.6 0.22 27);
+  --radius: 0.85rem;
+  --background: oklch(0.105 0.018 15);
+  --night: oklch(0.075 0.012 15);
+  --foreground: oklch(0.95 0.018 75);
+  --card: oklch(0.15 0.035 10);
+  --card-foreground: oklch(0.95 0.018 75);
+  --popover: oklch(0.14 0.035 10);
+  --popover-foreground: oklch(0.95 0.018 75);
+  --primary: oklch(0.79 0.13 82);
+  --primary-foreground: oklch(0.14 0.025 15);
+  --secondary: oklch(0.22 0.065 5);
+  --secondary-foreground: oklch(0.95 0.018 75);
+  --muted: oklch(0.2 0.035 10);
+  --muted-foreground: oklch(0.76 0.025 65);
+  --accent: oklch(0.45 0.16 5);
+  --accent-foreground: oklch(0.97 0.01 75);
+  --destructive: oklch(0.58 0.22 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.78 0.13 85 / 22%);
-  --input: oklch(0.78 0.13 85 / 25%);
-  --ring: oklch(0.78 0.13 85);
-  --gold: oklch(0.78 0.13 85);
-  --gold-soft: oklch(0.84 0.12 88);
-  --violet: oklch(0.6 0.16 305);
+  --border: oklch(0.79 0.13 82 / 24%);
+  --input: oklch(0.79 0.13 82 / 30%);
+  --ring: oklch(0.79 0.13 82);
+  --gold: oklch(0.79 0.13 82);
+  --gold-light: oklch(0.89 0.11 88);
+  --wine: oklch(0.24 0.095 5);
+  --wine-light: oklch(0.36 0.14 8);
+  --crimson: oklch(0.48 0.2 22);
+  --royal: oklch(0.25 0.085 310);
   --whatsapp: oklch(0.7 0.17 150);
-  --gradient-gold: linear-gradient(135deg, var(--gold-soft), var(--gold) 50%, oklch(0.65 0.12 75));
-  --gradient-night: radial-gradient(ellipse at top, oklch(0.25 0.08 300), var(--background) 55%, var(--night));
-  --shadow-gold: 0 0 30px -6px oklch(0.78 0.13 85 / 55%);
+  --gradient-gold: linear-gradient(115deg, oklch(0.65 0.12 70), var(--gold-light) 45%, var(--gold) 75%, oklch(0.68 0.12 72));
+  --gradient-wine: linear-gradient(145deg, oklch(0.25 0.09 5 / 92%), oklch(0.12 0.025 12 / 96%));
+  --gradient-night: radial-gradient(ellipse at 50% -10%, oklch(0.25 0.08 8), var(--background) 42%, var(--night) 100%);
+  --shadow-gold: 0 12px 45px -14px oklch(0.79 0.13 82 / 45%);
+  --shadow-red: 0 16px 55px -18px oklch(0.48 0.2 22 / 55%);
 }
 
 @layer base {
   * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   body {
     background: var(--gradient-night);
     background-color: var(--color-night);
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
+  ::selection { background: var(--wine-light); color: var(--foreground); }
 }
 
 @utility bg-gradient-gold { background-image: var(--gradient-gold); }
@@ -89,27 +98,59 @@
   color: transparent;
 }
 @utility shadow-gold { box-shadow: var(--shadow-gold); }
+@utility shadow-red { box-shadow: var(--shadow-red); }
 @utility btn-gold {
   background-image: var(--gradient-gold);
   color: var(--primary-foreground);
-  transition: box-shadow .3s, transform .3s;
-  &:hover { box-shadow: var(--shadow-gold); transform: translateY(-2px); }
+  box-shadow: 0 8px 24px -14px oklch(0.79 0.13 82 / 70%);
+  transition: box-shadow .25s, transform .25s, filter .25s;
+  &:hover { box-shadow: var(--shadow-gold); transform: translateY(-2px); filter: brightness(1.06); }
+  &:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+}
+@utility btn-outline-gold {
+  border: 1px solid oklch(0.79 0.13 82 / 55%);
+  color: var(--gold-light);
+  transition: background-color .25s, border-color .25s, transform .25s;
+  &:hover { background: oklch(0.79 0.13 82 / 9%); border-color: var(--gold); transform: translateY(-2px); }
+  &:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
 }
 @utility card-mystic {
-  background: linear-gradient(180deg, oklch(0.22 0.06 300 / 80%), oklch(0.16 0.04 300 / 80%));
+  background: var(--gradient-wine);
   border: 1px solid var(--border);
-  transition: box-shadow .4s, border-color .4s, transform .4s;
-  &:hover { box-shadow: var(--shadow-gold); border-color: oklch(0.78 0.13 85 / 60%); transform: translateY(-4px); }
+  box-shadow: inset 0 1px 0 oklch(0.95 0.018 75 / 4%);
+  transition: box-shadow .3s, border-color .3s, transform .3s;
+  &:hover { box-shadow: var(--shadow-gold); border-color: oklch(0.79 0.13 82 / 55%); transform: translateY(-3px); }
+}
+@utility ornament-line {
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 @utility stars {
   background-image:
-    radial-gradient(1px 1px at 10% 20%, var(--gold-soft), transparent),
-    radial-gradient(1px 1px at 30% 70%, var(--foreground), transparent),
-    radial-gradient(1.5px 1.5px at 55% 15%, var(--gold), transparent),
-    radial-gradient(1px 1px at 75% 55%, var(--foreground), transparent),
-    radial-gradient(1px 1px at 90% 30%, var(--gold-soft), transparent),
-    radial-gradient(1px 1px at 20% 90%, var(--foreground), transparent),
-    radial-gradient(1.5px 1.5px at 65% 85%, var(--gold), transparent);
-  animation: twinkle 6s ease-in-out infinite alternate;
+    radial-gradient(1px 1px at 8% 18%, var(--gold-light), transparent),
+    radial-gradient(1px 1px at 21% 68%, var(--foreground), transparent),
+    radial-gradient(1.5px 1.5px at 37% 12%, var(--gold), transparent),
+    radial-gradient(1px 1px at 58% 58%, var(--foreground), transparent),
+    radial-gradient(1px 1px at 72% 24%, var(--gold-light), transparent),
+    radial-gradient(1px 1px at 88% 78%, var(--foreground), transparent),
+    radial-gradient(1.5px 1.5px at 94% 9%, var(--gold), transparent),
+    radial-gradient(1px 1px at 48% 88%, var(--gold-light), transparent);
+  animation: twinkle 5s ease-in-out infinite alternate;
 }
-@keyframes twinkle { from { opacity: .4; } to { opacity: 1; } }
+@utility candle-flame {
+  transform-origin: center bottom;
+  animation: flame 2.4s ease-in-out infinite alternate;
+}
+@utility float-soft { animation: float-soft 5s ease-in-out infinite; }
+
+@keyframes twinkle { from { opacity: .35; } to { opacity: .85; } }
+@keyframes flame {
+  0% { transform: scale(.94, 1) rotate(-2deg); opacity: .85; }
+  50% { transform: scale(1.04, .95) rotate(2deg); opacity: 1; }
+  100% { transform: scale(.97, 1.06) rotate(-1deg); opacity: .9; }
+}
+@keyframes float-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
